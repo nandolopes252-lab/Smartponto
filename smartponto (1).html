@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>SmartPonto • 60% / 100% • Quinzenal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fdf6e3 0%, #f5e6d3 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: #3e2723;
+            transition: background 0.4s ease;
+        }
+
+        .app {
+            max-width: 100%;
+            width: 100%;
+            background: rgba(255, 248, 235, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(210, 150, 80, 0.2);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 15px 35px -8px rgba(100, 50, 10, 0.15);
+            transition: border-color 0.4s ease;
+        }
+
+        .header-modern {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-area h1 {
+            font-weight: 700;
+            font-size: 20px;
+            background: linear-gradient(135deg, #d97706, #b45309);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.4s ease;
+        }
+
+        .logo-area p {
+            color: #a16207;
+            font-size: 11px;
+            margin-top: 2px;
+            font-weight: 500;
+            transition: color 0.4s ease;
+        }
+
+        .salary-card {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 16px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .salary-card label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #92400e;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .salary-card input {
+            background: white;
+            border: 1px solid #fbbf24;
+            border-radius: 10px;
+            padding: 6px 10px;
+            color: #451a03;
+            font-weight: 700;
+            font-size: 14px;
+            width: 110px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .salary-badge {
+            background: #fbbf24;
+            padding: 5px 10px;
+            border-radius: 30px;
+            color: #451a03;
+            font-weight: 700;
+            font-size: 11px;
+            transition: all 0.4s ease;
+        }
+
+        .tabs-modern {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #fde68a;
+            padding-bottom: 3px;
+            flex-wrap: wrap;
+            transition: border-color 0.4s ease;
+        }
+
+        .tab {
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            font-weight: 600;
+            font-size: 12px;
+            color: #78350f;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #fffbeb;
+        }
+
+        .tab i {
+            width: 16px;
+            height: 16px;
+        }
+
+        .tab:hover {
+            background: #fde68a;
+            color: #451a03;
+        }
+
+        .tab.active {
+            background: #d97706;
+            color: white;
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .month-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .month-selector h2 {
+            font-weight: 700;
+            font-size: 18px;
+            color: #451a03;
+            transition: color 0.4s ease;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+
+        .nav-btn {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            color: #92400e;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #fbbf24;
+            color: #451a03;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            margin-bottom: 3px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: 700;
+            font-size: 10px;
+            color: #b45309;
+            padding: 6px 0;
+            background: #fef3c7;
+            border-radius: 6px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+        }
+
+        .day-cell {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 6px 4px;
+            min-height: 75px;
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+
+        .day-cell:hover {
+            background: #fef3c7;
+            border-color: #fbbf24;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(217, 119, 6, 0.1);
+        }
+
+        .day-cell.empty {
+            background: #f5e6d3;
+            border: 1px dashed #d4a373;
+            cursor: default;
+            opacity: 0.5;
+        }
+
+        .day-cell.confirmed {
+            background: linear-gradient(145deg, #10b981, #059669);
+            border-color: #047857;
+            box-shadow: 0 3px 8px rgba(16, 185, 129, 0.2);
+            cursor: default;
+            color: white;
+        }
+
+        .day-cell.confirmed .day-number {
+            color: white;
+        }
+
+        .day-cell.confirmed .hours-info {
+            color: #d1fae5;
+        }
+
+        .day-number {
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 3px;
+            color: #451a03;
+        }
+
+        .day-badge {
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 3px;
+        }
+
+        .badge-60 {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .badge-100 {
+            background: #ef4444;
+            color: white;
+        }
+
+        .hours-info {
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            color: #78350f;
+        }
+
+        .confirmed-icon {
+            color: white;
+            width: 14px;
+            height: 14px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .summary-card {
+            background: #fffbeb;
+            border-radius: 14px;
+            padding: 14px 10px;
+            border: 2px solid #fde68a;
+        }
+
+        .summary-card h4 {
+            color: #92400e;
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .summary-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #451a03;
+        }
+
+        .summary-sub {
+            color: #a16207;
+            margin-top: 3px;
+            font-size: 10px;
+        }
+
+        .total-card {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            border: none;
+        }
+
+        .total-card h4,
+        .total-card .summary-value,
+        .total-card .summary-sub {
+            color: white;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            color: #78350f;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn i {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-primary {
+            background: #d97706;
+            border-color: #b45309;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #b45309;
+        }
+
+        .btn-success {
+            background: #059669;
+            border-color: #047857;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ea580c;
+            border-color: #c2410c;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #fde68a;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(60, 30, 10, 0.5);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #fffbeb;
+            border: 2px solid #fbbf24;
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 360px;
+            width: 90%;
+        }
+
+        .modal-content h3 {
+            color: #451a03;
+            margin-bottom: 4px;
+            font-size: 18px;
+        }
+
+        .modal-content p {
+            color: #92400e;
+            font-size: 13px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            background: white;
+            border: 2px solid #fbbf24;
+            border-radius: 16px;
+            padding: 14px;
+            color: #451a03;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        .modal-hint {
+            font-size: 11px;
+            color: #a16207;
+            text-align: center;
+            margin-top: -10px;
+            margin-bottom: 16px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            color: #a16207;
+            text-align: right;
+            font-size: 11px;
+        }
+
+        .quinzena-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .quinzena-header h2 {
+            color: #451a03;
+            font-size: 18px;
+        }
+
+        .quinzena-badge {
+            background: #d97706;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .tabela-quinzena {
+            background: #fffbeb;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+            border: 2px solid #fde68a;
+            overflow-x: auto;
+        }
+
+        .tabela-quinzena table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            min-width: 500px;
+        }
+
+        .tabela-quinzena th {
+            padding: 8px 4px;
+            text-align: left;
+            color: #92400e;
+            border-bottom: 2px solid #fbbf24;
+            font-weight: 700;
+        }
+
+        .tabela-quinzena td {
+            padding: 6px 4px;
+            border-bottom: 1px solid #fde68a;
+            color: #451a03;
+        }
+
+        .badge-tipo {
+            padding: 3px 6px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 550px) {
+            body { padding: 6px; }
+            .app { padding: 12px; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .day-cell { min-height: 60px; padding: 4px 3px; }
+            .day-number { font-size: 12px; }
+            .hours-info { font-size: 11px; }
+            .tab { padding: 6px 8px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body id="bodyTheme">
+<div class="app" id="appTheme">
+    <div class="header-modern">
+        <div class="logo-area">
+            <h1 id="logoTheme">🌅 SmartPonto</h1>
+            <p id="subtitleTheme">60% • 100% • 1ª e 2ª Quinzena • SP Capital</p>
+        </div>
+        <div class="salary-card" id="salaryCardTheme">
+            <label><i data-feather="dollar-sign"></i> Salário</label>
+            <input type="number" id="salarioBase" min="0" step="100" value="3000">
+            <div class="salary-badge" id="valorHoraDisplay">R$ 13,64/h</div>
+        </div>
+    </div>
+
+    <div class="tabs-modern" id="tabsTheme">
+        <button class="tab active" data-tab="ponto"><i data-feather="calendar"></i> Ponto</button>
+        <button class="tab" data-tab="quinzena1"><i data-feather="file-text"></i> 1ª Quinzena</button>
+        <button class="tab" data-tab="quinzena2"><i data-feather="file-text"></i> 2ª Quinzena</button>
+        <button class="tab" data-tab="pagamento"><i data-feather="credit-card"></i> Mês</button>
+        <button class="tab" data-tab="backup"><i data-feather="database"></i> Backup</button>
+    </div>
+
+    <div id="panel-ponto" class="panel active">
+        <div class="calendar-nav">
+            <div class="month-selector">
+                <button class="nav-btn" id="prevMes"><i data-feather="chevron-left"></i></button>
+                <h2 id="mesAnoDisplay">Maio 2026</h2>
+                <button class="nav-btn" id="nextMes"><i data-feather="chevron-right"></i></button>
+            </div>
+            <button class="btn btn-primary" id="btnExemplo"><i data-feather="zap"></i> Exemplo</button>
+        </div>
+        <div class="weekdays" id="weekdaysTheme">
+            <div class="weekday">D</div><div class="weekday">S</div><div class="weekday">T</div>
+            <div class="weekday">Q</div><div class="weekday">Q</div><div class="weekday">S</div><div class="weekday">S</div>
+        </div>
+        <div id="calendario" class="calendar-grid"></div>
+        <div class="action-bar">
+            <button class="btn" id="btnLimparMes"><i data-feather="trash-2"></i> Limpar</button>
+        </div>
+    </div>
+
+    <div id="panel-quinzena1" class="panel">
+        <div class="quinzena-header">
+            <h2>📋 1ª Quinzena</h2>
+            <span class="quinzena-badge" id="q1Badge">Dias 1 a 15</span>
+        </div>
+        <div class="calendar-nav">
+            <div class="month-selector">
+                <button class="nav-btn" id="prevMesQ1"><i data-feather="chevron-left"></i></button>
+                <h2 id="mesAnoDisplayQ1">Maio 2026</h2>
+                <button class="nav-btn" id="nextMesQ1"><i data-feather="chevron-right"></i></button>
+            </div>
+            <button class="btn btn-primary" id="btnImprimirQ1"><i data-feather="printer"></i> Imprimir</button>
+        </div>
+        <div id="tabelaQuinzena1" class="tabela-quinzena"></div>
+        <div class="summary-card" id="q1Card">
+            <h4>💰 Total 1ª Quinzena</h4>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                <div><span style="color:#92400e;">60%:</span> <strong id="q1Horas60">0h 0m</strong> <span style="color:#92400e; margin-left:8px;">100%:</span> <strong id="q1Horas100">0h 0m</strong></div>
+                <span style="font-size: 20px; font-weight: 800;" id="q1Total">R$ 0</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="panel-quinzena2" class="panel">
+        <div class="quinzena-header">
+            <h2>📋 2ª Quinzena</h2>
+            <span class="quinzena-badge" id="q2Badge">Dias 16 ao fim</span>
+        </div>
+        <div class="calendar-nav">
+            <div class="month-selector">
+                <button class="nav-btn" id="prevMesQ2"><i data-feather="chevron-left"></i></button>
+                <h2 id="mesAnoDisplayQ2">Maio 2026</h2>
+                <button class="nav-btn" id="nextMesQ2"><i data-feather="chevron-right"></i></button>
+            </div>
+            <button class="btn btn-primary" id="btnImprimirQ2"><i data-feather="printer"></i> Imprimir</button>
+        </div>
+        <div id="tabelaQuinzena2" class="tabela-quinzena"></div>
+        <div class="summary-card" id="q2Card">
+            <h4>💰 Total 2ª Quinzena</h4>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                <div><span style="color:#92400e;">60%:</span> <strong id="q2Horas60">0h 0m</strong> <span style="color:#92400e; margin-left:8px;">100%:</span> <strong id="q2Horas100">0h 0m</strong></div>
+                <span style="font-size: 20px; font-weight: 800;" id="q2Total">R$ 0</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="panel-pagamento" class="panel">
+        <div class="summary-grid">
+            <div class="summary-card" id="card60">
+                <h4>🟦 Horas 60%</h4>
+                <div class="summary-value" id="totalHoras60">0h 0m</div>
+                <div class="summary-sub">Seg-Sex + Sáb</div>
+                <div style="margin-top: 8px; font-size: 18px; font-weight: 700;" id="valor60">R$ 0</div>
+            </div>
+            <div class="summary-card" id="card100">
+                <h4>🟥 Horas 100%</h4>
+                <div class="summary-value" id="totalHoras100">0h 0m</div>
+                <div class="summary-sub">Dom/Feriados</div>
+                <div style="margin-top: 8px; font-size: 18px; font-weight: 700;" id="valor100">R$ 0</div>
+            </div>
+            <div class="summary-card total-card" id="totalCard">
+                <h4>💰 Total</h4>
+                <div class="summary-value" id="salarioLiquido">R$ 0</div>
+                <div class="summary-sub">Valor a receber</div>
+            </div>
+        </div>
+        <button class="btn btn-primary" id="btnExportarPDF"><i data-feather="download"></i> Exportar PDF</button>
+        <div class="footer-note">
+            <span id="dataAtual"></span> • ✍️ _________________
+        </div>
+    </div>
+
+    <div id="panel-backup" class="panel">
+        <h3 style="margin-bottom: 14px; color:#451a03; font-size:18px;">💾 Backup</h3>
+        <div class="summary-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="summary-card">
+                <h4>📤 Exportar</h4>
+                <p style="color:#92400e; font-size:11px; margin:8px 0;">Salve todos os dados</p>
+                <button class="btn btn-success" id="btnExportarBackup" style="width:100%;"><i data-feather="download"></i> JSON</button>
+            </div>
+            <div class="summary-card">
+                <h4>📥 Importar</h4>
+                <p style="color:#92400e; font-size:11px; margin:8px 0;">Restaure backup</p>
+                <input type="file" id="fileImport" accept=".json" style="display:none;">
+                <button class="btn btn-warning" id="btnImportarBackup" style="width:100%;"><i data-feather="upload"></i> JSON</button>
+            </div>
+        </div>
+        <div class="summary-card" style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between;">
+                <span>Dias registrados:</span>
+                <strong id="totalDiasPreenchidos">0</strong>
+            </div>
+        </div>
+        <button class="btn" id="btnLimparTudo" style="margin-top:12px; background:#dc2626; border-color:#b91c1c; color:white;"><i data-feather="alert-triangle"></i> Apagar tudo</button>
+    </div>
+</div>
+
+<div class="modal" id="modalHoras">
+    <div class="modal-content">
+        <h3 id="modalTitulo">Dia 01/05</h3>
+        <p id="modalInfoDia">Feriado • 100%</p>
+        <input type="text" id="inputHoras" placeholder="Ex: 4:15 ou 8:30" value="8:00">
+        <div class="modal-hint">Formato: horas:minutos (ex: 4:15, 8:30, 2:45)</div>
+        <div class="modal-actions">
+            <button class="btn" id="btnCancelarModal">Cancelar</button>
+            <button class="btn btn-primary" id="btnConfirmarHoras">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    feather.replace();
+
+    // Estado
+    let dataAtual = new Date();
+    let ano = dataAtual.getFullYear();
+    let mes = dataAtual.getMonth();
+    let diaSelecionado = null;
+    let horasDB = JSON.parse(localStorage.getItem('smartPontoHorasMinutos')) || {};
+
+    // 🎨 TEMAS POR MÊS
+    const temasMensais = {
+        0: { nome: 'Janeiro', icone: '🎉', corPrimaria: '#2196F3', corSecundaria: '#64B5F6', corDestaque: '#1565C0', bgGradient: 'linear-gradient(145deg, #E3F2FD, #BBDEFB)' },
+        1: { nome: 'Fevereiro', icone: '🎭', corPrimaria: '#9C27B0', corSecundaria: '#CE93D8', corDestaque: '#6A1B9A', bgGradient: 'linear-gradient(145deg, #F3E5F5, #E1BEE7)' },
+        2: { nome: 'Março', icone: '🍂', corPrimaria: '#8D6E63', corSecundaria: '#BCAAA4', corDestaque: '#5D4037', bgGradient: 'linear-gradient(145deg, #EFEBE9, #D7CCC8)' },
+        3: { nome: 'Abril', icone: '🌧️', corPrimaria: '#00BCD4', corSecundaria: '#4DD0E1', corDestaque: '#00838F', bgGradient: 'linear-gradient(145deg, #E0F7FA, #B2EBF2)' },
+        4: { nome: 'Maio', icone: '🌼', corPrimaria: '#FF9800', corSecundaria: '#FFB74D', corDestaque: '#E65100', bgGradient: 'linear-gradient(145deg, #FFF3E0, #FFE0B2)' },
+        5: { nome: 'Junho', icone: '🎆', corPrimaria: '#F44336', corSecundaria: '#EF9A9A', corDestaque: '#C62828', bgGradient: 'linear-gradient(145deg, #FFEBEE, #FFCDD2)' },
+        6: { nome: 'Julho', icone: '☀️', corPrimaria: '#FF5722', corSecundaria: '#FF8A65', corDestaque: '#BF360C', bgGradient: 'linear-gradient(145deg, #FBE9E7, #FFCCBC)' },
+        7: { nome: 'Agosto', icone: '🌬️', corPrimaria: '#607D8B', corSecundaria: '#90A4AE', corDestaque: '#37474F', bgGradient: 'linear-gradient(145deg, #ECEFF1, #CFD8DC)' },
+        8: { nome: 'Setembro', icone: '🌸', corPrimaria: '#E91E63', corSecundaria: '#F48FB1', corDestaque: '#AD1457', bgGradient: 'linear-gradient(145deg, #FCE4EC, #F8BBD0)' },
+        9: { nome: 'Outubro', icone: '🎃', corPrimaria: '#FF6F00', corSecundaria: '#FFA726', corDestaque: '#E65100', bgGradient: 'linear-gradient(145deg, #FFF8E1, #FFECB3)' },
+        10: { nome: 'Novembro', icone: '🍁', corPrimaria: '#795548', corSecundaria: '#A1887F', corDestaque: '#4E342E', bgGradient: 'linear-gradient(145deg, #EFEBE9, #D7CCC8)' },
+        11: { nome: 'Dezembro', icone: '🎄', corPrimaria: '#2E7D32', corSecundaria: '#66BB6A', corDestaque: '#1B5E20', bgGradient: 'linear-gradient(145deg, #E8F5E9, #C8E6C9)' }
+    };
+
+    // 📅 FERIADOS FIXOS (Nacionais + Estaduais SP + Municipal SP Capital)
+    const feriadosFixos = [
+        // Nacionais
+        '01-01', // Confraternização Universal
+        '21-04', // Tiradentes
+        '01-05', // Dia do Trabalho
+        '07-09', // Independência do Brasil
+        '12-10', // Nossa Senhora Aparecida
+        '02-11', // Finados
+        '15-11', // Proclamação da República
+        '20-11', // Consciência Negra
+        '25-12', // Natal
+        
+        // Estaduais (São Paulo)
+        '09-07', // Revolução Constitucionalista de 1932
+        
+        // Municipais (São Paulo - Capital)
+        '25-01'  // Aniversário de São Paulo
+    ];
+
+    // 🕐 Conversão de horas/minutos
+    function parseHorasMinutos(str) {
+        if (!str) return 0;
+        str = str.replace(',', '.').trim();
+        
+        if (str.includes(':')) {
+            let [h, m] = str.split(':');
+            return (parseInt(h) || 0) + (parseInt(m) || 0) / 60;
+        }
+        
+        if (str.includes('h')) {
+            let partes = str.split('h');
+            let h = parseFloat(partes[0]) || 0;
+            let m = 0;
+            if (partes[1]) m = parseFloat(partes[1].replace('m', '').trim()) || 0;
+            return h + m / 60;
+        }
+        
+        return parseFloat(str) || 0;
+    }
+
+    function formatarHorasMinutos(horasDecimais) {
+        if (horasDecimais === 0) return '0h 0m';
+        let h = Math.floor(horasDecimais);
+        let m = Math.round((horasDecimais - h) * 60);
+        if (m === 60) { h++; m = 0; }
+        return `${h}h ${m}m`;
+    }
+
+    function formatarHorasMinutosCurto(horasDecimais) {
+        if (horasDecimais === 0) return '0:00';
+        let h = Math.floor(horasDecimais);
+        let m = Math.round((horasDecimais - h) * 60);
+        if (m === 60) { h++; m = 0; }
+        return `${h}:${String(m).padStart(2, '0')}`;
+    }
+
+    function aplicarTemaMes() {
+        const tema = temasMensais[mes];
+        if (!tema) return;
+
+        const body = document.getElementById('bodyTheme');
+        body.style.background = tema.bgGradient;
+        
+        const logo = document.getElementById('logoTheme');
+        logo.innerHTML = `${tema.icone} SmartPonto • ${tema.nome}`;
+        logo.style.background = `linear-gradient(135deg, ${tema.corPrimaria}, ${tema.corDestaque})`;
+        logo.style.webkitBackgroundClip = 'text';
+        logo.style.backgroundClip = 'text';
+        
+        const salaryCard = document.getElementById('salaryCardTheme');
+        salaryCard.style.background = `${tema.corSecundaria}20`;
+        salaryCard.style.borderColor = tema.corPrimaria;
+        
+        const badge = document.querySelector('.salary-badge');
+        badge.style.background = tema.corPrimaria;
+        badge.style.color = 'white';
+        
+        document.querySelectorAll('.tab.active').forEach(tab => {
+            tab.style.background = tema.corPrimaria;
+        });
+        
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.style.background = tema.corPrimaria;
+            btn.style.borderColor = tema.corDestaque;
+        });
+        
+        document.querySelectorAll('.summary-card').forEach(card => {
+            card.style.borderColor = tema.corPrimaria;
+        });
+        
+        const totalCard = document.getElementById('totalCard');
+        if (totalCard) {
+            totalCard.style.background = `linear-gradient(135deg, ${tema.corPrimaria}, ${tema.corDestaque})`;
+        }
+        
+        const q1Badge = document.getElementById('q1Badge');
+        const q2Badge = document.getElementById('q2Badge');
+        if (q1Badge) q1Badge.style.background = tema.corPrimaria;
+        if (q2Badge) q2Badge.style.background = tema.corPrimaria;
+        
+        document.querySelectorAll('.tabela-quinzena').forEach(tabela => {
+            tabela.style.borderColor = tema.corPrimaria;
+        });
+        
+        document.querySelectorAll('.weekday').forEach(wd => {
+            wd.style.background = `${tema.corSecundaria}40`;
+            wd.style.color = tema.corDestaque;
+        });
+        
+        document.querySelectorAll('h2[id^="mesAnoDisplay"]').forEach(h2 => {
+            h2.style.color = tema.corDestaque;
+            h2.style.background = `${tema.corSecundaria}30`;
+        });
+        
+        setTimeout(() => feather.replace(), 50);
+    }
+
+    function calcularFeriadosMoveis(ano) {
+        let a = ano % 19, b = Math.floor(ano/100), c = ano % 100;
+        let d = Math.floor(b/4), e = b % 4, f = Math.floor((b+8)/25);
+        let g = Math.floor((b-f+1)/3), h = (19*a+b-d-g+15)%30;
+        let i = Math.floor(c/4), k = c % 4;
+        let l = (32+2*e+2*i-h-k)%7;
+        let m = Math.floor((a+11*h+22*l)/451);
+        let mesP = Math.floor((h+l-7*m+114)/31);
+        let diaP = ((h+l-7*m+114)%31)+1;
+        let pascoa = new Date(ano, mesP-1, diaP);
+        let sextaSanta = new Date(pascoa);
+        sextaSanta.setDate(pascoa.getDate() - 2);
+        return [{ dia: sextaSanta.getDate(), mes: sextaSanta.getMonth() + 1 }];
+    }
+
+    function isFeriado(dia, mes, ano) {
+        let chave = `${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+        if (feriadosFixos.includes(chave)) return true;
+        let moveis = calcularFeriadosMoveis(ano);
+        return moveis.some(f => f.dia === dia && f.mes === mes);
+    }
+
+    function getTipoDia(dia, mes, ano) {
+        let d = new Date(ano, mes-1, dia);
+        if (d.getDay() === 0) return 'domingo';
+        if (isFeriado(dia, mes, ano)) return 'feriado';
+        if (d.getDay() === 6) return 'sabado';
+        return 'normal';
+    }
+
+    function getPorcentagem(tipo) {
+        return (tipo === 'domingo' || tipo === 'feriado') ? 100 : 60;
+    }
+
+    function getValorHora() {
+        let salario = parseFloat(document.getElementById('salarioBase').value) || 3000;
+        return salario / 220;
+    }
+
+    function calcularValorDia(horasDecimais, tipo) {
+        return horasDecimais * getValorHora() * (getPorcentagem(tipo) / 100);
+    }
+
+    function renderCalendario() {
+        let grid = document.getElementById('calendario');
+        let primeiro = new Date(ano, mes, 1);
+        let ultimo = new Date(ano, mes+1, 0);
+        let inicioSemana = primeiro.getDay();
+        let totalDias = ultimo.getDate();
+        
+        const tema = temasMensais[mes];
+        document.getElementById('mesAnoDisplay').innerHTML = `${tema.icone} ${primeiro.toLocaleDateString('pt-BR', {month:'long', year:'numeric'})}`;
+
+        let html = '';
+        for (let i=0; i<inicioSemana; i++) html += `<div class="day-cell empty"></div>`;
+        for (let d=1; d<=totalDias; d++) {
+            let tipo = getTipoDia(d, mes+1, ano);
+            let chave = `${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            let horasDecimais = horasDB[chave];
+            let confirmado = horasDecimais !== undefined;
+            let badge = (tipo === 'domingo' || tipo === 'feriado') ? '100%' : '60%';
+            let badgeClass = (tipo === 'domingo' || tipo === 'feriado') ? 'badge-100' : 'badge-60';
+            
+            html += `<div class="day-cell ${confirmado ? 'confirmed' : ''}" data-dia="${d}" data-mes="${mes+1}" data-ano="${ano}">
+                <div class="day-number">${d}</div>
+                <div class="day-badge ${badgeClass}">${badge}</div>
+                <div class="hours-info">${confirmado ? formatarHorasMinutosCurto(horasDecimais) + ' <i data-feather="check-circle" class="confirmed-icon"></i>' : '—'}</div>
+            </div>`;
+        }
+        grid.innerHTML = html;
+        feather.replace();
+        
+        document.querySelectorAll('.day-cell[data-dia]').forEach(c => {
+            c.addEventListener('click', () => {
+                let dia = parseInt(c.dataset.dia), mesC = parseInt(c.dataset.mes), anoC = parseInt(c.dataset.ano);
+                let chave = `${anoC}-${String(mesC).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+                if (horasDB[chave] !== undefined) return;
+                abrirModal(dia, mesC, anoC);
+            });
+        });
+        
+        aplicarTemaMes();
+        atualizarValorHoraDisplay();
+        calcularResumo();
+        renderQuinzenas();
+        atualizarEstatisticas();
+    }
+
+    function abrirModal(dia, mes, ano) {
+        diaSelecionado = {dia, mes, ano};
+        let tipo = getTipoDia(dia, mes, ano);
+        document.getElementById('modalTitulo').innerText = `${dia}/${mes}/${ano}`;
+        document.getElementById('modalInfoDia').innerHTML = `${tipo.toUpperCase()} • ${getPorcentagem(tipo)}%`;
+        document.getElementById('inputHoras').value = '8:00';
+        document.getElementById('modalHoras').style.display = 'flex';
+    }
+
+    function renderQuinzenas() {
+        renderTabelaQuinzena(1);
+        renderTabelaQuinzena(2);
+    }
+
+    function renderTabelaQuinzena(quinzena) {
+        let container = document.getElementById(`tabelaQuinzena${quinzena}`);
+        let ultimo = new Date(ano, mes+1, 0);
+        let totalDias = ultimo.getDate();
+        let inicio = quinzena === 1 ? 1 : 16;
+        let fim = quinzena === 1 ? 15 : totalDias;
+
+        let html = `<table><thead><tr><th>Dia</th><th>Data</th><th>Tipo</th><th>Horas</th><th>Valor</th></tr></thead><tbody>`;
+        let total60 = 0, total100 = 0, valorTotal = 0;
+
+        for (let d = inicio; d <= fim; d++) {
+            let data = new Date(ano, mes, d);
+            let tipo = getTipoDia(d, mes+1, ano);
+            let chave = `${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            let horasDecimais = horasDB[chave] || 0;
+            let valor = calcularValorDia(horasDecimais, tipo);
+            valorTotal += valor;
+            
+            if (tipo === 'domingo' || tipo === 'feriado') total100 += horasDecimais;
+            else total60 += horasDecimais;
+
+            let percent = getPorcentagem(tipo);
+            let corBadge = percent === 100 ? '#ef4444' : '#3b82f6';
+            let tipoDisplay = tipo === 'normal' ? 'Dia útil' : tipo;
+
+            html += `<tr><td><strong>${d}</strong></td><td>${data.toLocaleDateString('pt-BR')}</td>
+                <td><span class="badge-tipo" style="background:${corBadge};color:white;">${tipoDisplay} (${percent}%)</span></td>
+                <td style="text-align:center;"><strong>${formatarHorasMinutosCurto(horasDecimais)}</strong></td>
+                <td style="text-align:right;"><strong>${valor.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</strong></td></tr>`;
+        }
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+
+        document.getElementById(`q${quinzena}Horas60`).innerText = formatarHorasMinutos(total60);
+        document.getElementById(`q${quinzena}Horas100`).innerText = formatarHorasMinutos(total100);
+        document.getElementById(`q${quinzena}Total`).innerText = valorTotal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+        const tema = temasMensais[mes];
+        let titulo = document.getElementById(`mesAnoDisplayQ${quinzena}`);
+        if (titulo) titulo.innerHTML = `${tema.icone} ${new Date(ano, mes, 1).toLocaleDateString('pt-BR', {month:'long', year:'numeric'})}`;
+    }
+
+    function calcularResumo() {
+        let total60 = 0, total100 = 0;
+        let ultimo = new Date(ano, mes+1, 0);
+        for (let d = 1; d <= ultimo.getDate(); d++) {
+            let tipo = getTipoDia(d, mes+1, ano);
+            let chave = `${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            let horasDecimais = horasDB[chave] || 0;
+            if (tipo === 'domingo' || tipo === 'feriado') total100 += horasDecimais;
+            else total60 += horasDecimais;
+        }
+        let valorHora = getValorHora();
+        let valor60 = total60 * valorHora * 0.6;
+        let valor100 = total100 * valorHora * 1.0;
+        let liquido = valor60 + valor100;
+
+        document.getElementById('totalHoras60').innerText = formatarHorasMinutos(total60);
+        document.getElementById('totalHoras100').innerText = formatarHorasMinutos(total100);
+        document.getElementById('valor60').innerText = valor60.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+        document.getElementById('valor100').innerText = valor100.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+        document.getElementById('salarioLiquido').innerText = liquido.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+        document.getElementById('dataAtual').innerText = new Date().toLocaleDateString('pt-BR');
+    }
+
+    function atualizarValorHoraDisplay() {
+        document.getElementById('valorHoraDisplay').innerText = getValorHora().toLocaleString('pt-BR', {style:'currency', currency:'BRL'}) + '/h';
+    }
+
+    function atualizarEstatisticas() {
+        document.getElementById('totalDiasPreenchidos').innerText = Object.keys(horasDB).length;
+    }
+
+    // Eventos
+    document.getElementById('salarioBase').addEventListener('input', () => {
+        atualizarValorHoraDisplay();
+        calcularResumo();
+        renderQuinzenas();
+    });
+
+    document.getElementById('btnCancelarModal').onclick = () => document.getElementById('modalHoras').style.display = 'none';
+    
+    document.getElementById('btnConfirmarHoras').onclick = () => {
+        if (!diaSelecionado) return;
+        let input = document.getElementById('inputHoras').value;
+        let horasDecimais = parseHorasMinutos(input);
+        let {dia, mes, ano} = diaSelecionado;
+        let chave = `${ano}-${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+        horasDB[chave] = horasDecimais;
+        localStorage.setItem('smartPontoHorasMinutos', JSON.stringify(horasDB));
+        renderCalendario();
+        document.getElementById('modalHoras').style.display = 'none';
+    };
+
+    document.getElementById('prevMes').onclick = () => { mes--; if (mes < 0) { mes = 11; ano--; } renderCalendario(); };
+    document.getElementById('nextMes').onclick = () => { mes++; if (mes > 11) { mes = 0; ano++; } renderCalendario(); };
+    document.getElementById('prevMesQ1').onclick = () => { mes--; if (mes < 0) { mes = 11; ano--; } renderCalendario(); };
+    document.getElementById('nextMesQ1').onclick = () => { mes++; if (mes > 11) { mes = 0; ano++; } renderCalendario(); };
+    document.getElementById('prevMesQ2').onclick = () => { mes--; if (mes < 0) { mes = 11; ano--; } renderCalendario(); };
+    document.getElementById('nextMesQ2').onclick = () => { mes++; if (mes > 11) { mes = 0; ano++; } renderCalendario(); };
+
+    document.getElementById('btnLimparMes').onclick = () => {
+        let ultimo = new Date(ano, mes+1, 0);
+        for (let d = 1; d <= ultimo.getDate(); d++) {
+            delete horasDB[`${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`];
+        }
+        localStorage.setItem('smartPontoHorasMinutos', JSON.stringify(horasDB));
+        renderCalendario();
+    };
+
+    document.getElementById('btnExemplo').onclick = () => {
+        let ultimo = new Date(ano, mes+1, 0);
+        for (let d = 1; d <= ultimo.getDate(); d++) {
+            let tipo = getTipoDia(d, mes+1, ano);
+            let chave = `${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            horasDB[chave] = (tipo === 'domingo' || tipo === 'feriado') ? 5 : 8;
+        }
+        localStorage.setItem('smartPontoHorasMinutos', JSON.stringify(horasDB));
+        renderCalendario();
+    };
+
+    document.getElementById('btnImprimirQ1').onclick = () => window.print();
+    document.getElementById('btnImprimirQ2').onclick = () => window.print();
+    document.getElementById('btnExportarPDF').onclick = () => window.print();
+
+    document.getElementById('btnExportarBackup').onclick = () => {
+        let backup = {
+            versao: '3.0-minutos',
+            data: new Date().toISOString(),
+            horas: horasDB,
+            salarioBase: document.getElementById('salarioBase').value
+        };
+        let blob = new Blob([JSON.stringify(backup)], {type: 'application/json'});
+        let a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `smartponto_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+    };
+
+    document.getElementById('btnImportarBackup').onclick = () => document.getElementById('fileImport').click();
+    
+    document.getElementById('fileImport').onchange = (e) => {
+        let file = e.target.files[0];
+        if (!file) return;
+        let reader = new FileReader();
+        reader.onload = (ev) => {
+            try {
+                let backup = JSON.parse(ev.target.result);
+                if (backup.horas) {
+                    horasDB = backup.horas;
+                    localStorage.setItem('smartPontoHorasMinutos', JSON.stringify(horasDB));
+                    if (backup.salarioBase) document.getElementById('salarioBase').value = backup.salarioBase;
+                    renderCalendario();
+                    alert('✅ Restaurado!');
+                }
+            } catch (err) { alert('❌ Inválido!'); }
+            document.getElementById('fileImport').value = '';
+        };
+        reader.readAsText(file);
+    };
+
+    document.getElementById('btnLimparTudo').onclick = () => {
+        if (confirm('⚠️ Apagar TUDO?')) {
+            horasDB = {};
+            localStorage.removeItem('smartPontoHorasMinutos');
+            renderCalendario();
+        }
+    };
+
+    document.querySelectorAll('.tab').forEach(t => {
+        t.onclick = () => {
+            document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            t.classList.add('active');
+            document.getElementById(`panel-${t.dataset.tab}`).classList.add('active');
+            if (t.dataset.tab === 'pagamento') calcularResumo();
+            if (t.dataset.tab === 'quinzena1' || t.dataset.tab === 'quinzena2') renderQuinzenas();
+        };
+    });
+
+    renderCalendario();
+</script>
+</body>
+</html>
